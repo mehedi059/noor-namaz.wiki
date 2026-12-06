@@ -19,24 +19,6 @@ A free, ad-free, fully offline prayer times app for Android. It plays a real hum
 - Bangla and English, dark and light themes
 - Methods: Karachi (default), MWL, ISNA, Egypt, Umm al-Qura; Hanafi or Shafi'i Asr; minute adjustments for each prayer
 
-## One-time signing setup (so every new APK installs over the old one)
-Every build is signed with the same fixed key, kept in GitHub Secrets. Add these four secrets once:
-Repository **Settings > Secrets and variables > Actions > New repository secret**
-
-| Name | Value |
-| --- | --- |
-| `KEYSTORE_BASE64` | the whole text of `signing_1_KEYSTORE_BASE64.txt` |
-| `KEYSTORE_PASSWORD` | from `signing_2_secrets.txt` |
-| `KEY_ALIAS` | `noornamaz` |
-| `KEY_PASSWORD` | from `signing_2_secrets.txt` |
-
-Never upload the two signing files to the repository, and keep a private copy of them. If the key is lost, new APKs can no longer update the installed app.
-
-## Build the APK with GitHub (no folders needed)
-1. Upload every file from this repository root, as separate files.
-2. Create the workflow: **Add file > Create new file**, type `.github/workflows/build.yml` as the name (typing `/` makes the folders), paste the contents of `build.yml`, and commit. The plain `build.yml` in the root is only a copy to paste from.
-3. Open the **Actions** tab, wait for **Build APK** to finish (about 5 to 8 minutes), then download **Noor-Namaz-APK** from the run's Artifacts. Unzip it and install `app-debug.apk`.
-
 ## Make the adhan play on time
 On first launch the app asks for three things. Please allow all of them:
 1. Notifications
@@ -44,9 +26,6 @@ On first launch the app asks for three things. Please allow all of them:
 3. Unrestricted battery use (so the phone does not stop the app)
 
 Also keep the phone's **alarm volume** up, because the adhan plays on the alarm volume. Open the app at least once every 3 weeks so it can schedule new alarms.
-
-## Replace the audio files
-Replace `azan.mp3` (all prayers), `fazr_azan.mp3` (Fajr) and the `surah_*.mp3` files with your own files using the same names, then build again. Keep each file under 25 MB so it can be uploaded from the GitHub website (64 kbps mono is plenty for recitation).
 
 ## Notes
 - Hijri dates follow Umm al-Qura with a default adjustment of -1 day, since Bangladesh usually sights the moon a day later. Change it in More.
